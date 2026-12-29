@@ -42,7 +42,7 @@ let gameOver = false;
 let isPaused = false;
 let dropCounter = 0;
 let dropInterval = 1000;
-let lastTime = 0;
+let lastTime = null;
 let targetPattern = null;
 
 // Initialize game
@@ -73,11 +73,11 @@ function init() {
 // Game loop
 function gameLoop(time = 0) {
   if (!gameOver && !isPaused) {
-    const deltaTime = time - lastTime;
+    const deltaTime = lastTime === null ? 0 : time - lastTime;
     lastTime = time;
 
     dropCounter += deltaTime;
-    if (dropCounter > dropInterval) {
+    if (dropCounter >= dropInterval) {
       moveDown();
       dropCounter = 0;
     }
@@ -345,6 +345,7 @@ function handleKeyPress(e) {
 // Toggle pause
 function togglePause() {
   isPaused = !isPaused;
+  lastTime = null;
   document.getElementById("status").textContent = isPaused ? "Paused" : "Playing...";
 }
 
